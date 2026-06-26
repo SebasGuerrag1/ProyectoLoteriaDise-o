@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Listado — NumerosFeliz{% endblock %}
+{% block nav_listado %}active{% endblock %}
+
+{% block content %}
+<div style="max-width: 680px; margin: 0 auto;">
+    <div class="panel">
+
+        <!-- Encabezado con botón de acción -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem;">
+            <div>
+                <h1 class="panel-title">Números de Lotería</h1>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 2px;">
+                    {% if registros %}
+                        {{ registros|length }} registro{{ registros|length|pluralize:"s" }}
+                    {% else %}
+                        Sin registros
+                    {% endif %}
+                </p>
+            </div>
+            <a href="{% url 'loteria:registrar' %}" class="btn btn-primary btn-sm">
+                + Nuevo
+            </a>
+        </div>
+
+        {% if registros %}
+        <!-- Tabla CU-LOT-004-V2 -->
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Número</th>
+                        <th>Fecha</th>
+                        <th style="text-align: right;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reg in registros %}
+                    <tr>
+                        <td style="font-weight: 600;">
+                            {{ reg.numero }}
+                        </td>
+                        <td>
+                            {{ reg.fecha|date:"d/m/Y" }}
+                        </td>
+                        <td style="text-align: right;">
+                            <div style="display: inline-flex; gap: 6px;">
+                                <a href="{% url 'loteria:actualizar' reg.pk %}" class="btn btn-ghost btn-sm">
+                                    Editar
+                                </a>
+                                <a href="{% url 'loteria:borrar' reg.pk %}" class="btn btn-sm" style="background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca;">
+                                    Eliminar
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <!-- FA-1: Sin registros -->
+        <div style="text-align: center; padding: 2.5rem 1rem;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.75rem;">📭</div>
+            <p style="font-weight: 600; margin-bottom: 0.25rem;">No hay números registrados</p>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem;">
+                Empieza registrando tu primer número de lotería.
+            </p>
+            <a href="{% url 'loteria:registrar' %}" class="btn btn-primary">
+                Registrar primero
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

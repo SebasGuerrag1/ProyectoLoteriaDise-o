@@ -1,0 +1,68 @@
+plantuml@startuml DS_LOT_004_V2_Listar
+
+title Diagrama de Secuencia — CU-LOT-004-V2: Listar Números de Lotería
+
+skinparam backgroundColor transparent
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+skinparam participant {
+  BackgroundColor #E8F5E9
+  BorderColor #2E7D32
+  FontColor #1B5E20
+}
+skinparam actor {
+  BackgroundColor #F3E5F5
+  BorderColor #6A1B9A
+  FontColor #4A148C
+}
+
+actor       "Administrador"    as Admin
+participant "UI Listado"       as UI
+participant "LoteriaView"      as View
+participant "NumeroLoteria"    as Model
+database    "Base de Datos"    as DB
+
+== Listado exitoso ==
+
+Admin -> UI   : accede al módulo de lotería
+UI    -> View : GET /loteria/
+
+activate View
+View  -> Model : all().order_by('-fecha')
+activate Model
+Model -> DB   : SELECT * FROM loteria ORDER BY fecha DESC
+DB    --> Model : lista de registros
+
+alt FA-1: Sin registros
+    Model --> View : lista vacía
+    deactivate Model
+    View -> UI   : renderiza página vacía
+    UI   --> Admin : "No hay números registrados" + enlace Registrar
+else Con registros
+    Model --> View : [{id, numero, fecha}, ...]
+    deactivate Model
+    View -> UI   : renderiza tabla con registros
+    UI   --> Admin : muestra tabla con columnas número, fecha, Editar, Eliminar
+
+    opt Registrar nuevo
+        Admin -> UI : clic en "Registrar Número"
+        note right : inicia CU-LOT-001-V2
+    end
+
+    opt Editar registro
+        Admin -> UI : clic en "Editar"
+        note right : inicia CU-LOT-002-V2
+    end
+
+    opt Eliminar registro
+        Admin -> UI : clic en "Eliminar"
+        note right : inicia CU-LOT-003-V2
+    end
+end
+
+deactivate View
+
+@enduml

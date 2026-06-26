@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Editar #{{ registro.numero }} — NumerosFeliz{% endblock %}
+{% block nav_listado %}active{% endblock %}
+
+{% block content %}
+<div style="max-width: 480px; margin: 0 auto;">
+    <div class="panel">
+
+        <h1 class="panel-title">Editar Número</h1>
+        <p class="panel-subtitle">Modifica los datos del registro #{{ registro.pk }}.</p>
+
+        <div class="panel-divider"></div>
+
+        {% if form.non_field_errors %}
+        <div class="msg msg-error" style="margin-bottom: 1rem;">
+            {% for error in form.non_field_errors %}
+            <span>{{ error }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" action="" novalidate>
+            {% csrf_token %}
+
+            {% for field in form %}
+            <div class="field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                <p class="field-help">{{ field.help_text }}</p>
+                {% endif %}
+                {% if field.errors %}
+                <ul class="errorlist">
+                    {% for error in field.errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <div style="margin-top: 1.25rem; display: flex; gap: 10px;">
+                <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                <a href="{% url 'loteria:listado' %}" class="btn btn-ghost">Cancelar</a>
+            </div>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

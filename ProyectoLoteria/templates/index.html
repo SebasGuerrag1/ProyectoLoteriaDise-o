@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio — NumerosFeliz{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 2.5rem 0;">
+
+    <!-- Hero -->
+    <div style="margin-bottom: 2.5rem;">
+        <div style="width: 64px; height: 64px; background: var(--primary-light); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.8rem;">
+            🎯
+        </div>
+        <h1 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem;">
+            NumerosFeliz
+        </h1>
+        <p style="color: var(--text-muted); font-size: 1rem; max-width: 420px; margin: 0 auto;">
+            Administra tus números de lotería de forma sencilla y rápida.
+        </p>
+    </div>
+
+    <!-- Accesos rápidos -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; max-width: 640px; margin: 0 auto;">
+
+        <!-- Registrar -->
+        <a href="{% url 'loteria:registrar' %}" class="panel" style="text-decoration: none; color: inherit; text-align: left; cursor: pointer;"
+           onmouseenter="this.style.borderColor='var(--primary)'"
+           onmouseleave="this.style.borderColor='var(--border)'">
+            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">➕</div>
+            <div style="font-weight: 600; margin-bottom: 0.25rem;">Registrar Número</div>
+            <div style="color: var(--text-muted); font-size: 0.82rem;">
+                Agrega un nuevo número con su fecha de sorteo.
+            </div>
+        </a>
+
+        <!-- Listado -->
+        <a href="{% url 'loteria:listado' %}" class="panel" style="text-decoration: none; color: inherit; text-align: left; cursor: pointer;"
+           onmouseenter="this.style.borderColor='var(--primary)'"
+           onmouseleave="this.style.borderColor='var(--border)'">
+            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📄</div>
+            <div style="font-weight: 600; margin-bottom: 0.25rem;">Ver Listado</div>
+            <div style="color: var(--text-muted); font-size: 0.82rem;">
+                Consulta, edita o elimina los números registrados.
+            </div>
+        </a>
+
+        <!-- Admin -->
+        <a href="{% url 'admin:index' %}" class="panel" style="text-decoration: none; color: inherit; text-align: left; cursor: pointer;"
+           onmouseenter="this.style.borderColor='var(--primary)'"
+           onmouseleave="this.style.borderColor='var(--border)'">
+            <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">⚙️</div>
+            <div style="font-weight: 600; margin-bottom: 0.25rem;">Administración</div>
+            <div style="color: var(--text-muted); font-size: 0.82rem;">
+                Panel de control y gestión de usuarios.
+            </div>
+        </a>
+
+    </div>
+
+</div>
+{% endblock %}

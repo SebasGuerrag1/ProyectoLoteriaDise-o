@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Confirmar Eliminación — NumerosFeliz{% endblock %}
+
+{% block content %}
+<div style="max-width: 480px; margin: 0 auto;">
+    <div class="panel">
+
+        <h1 class="panel-title" style="color: var(--danger);">¿Eliminar Registro?</h1>
+        <p class="panel-subtitle">Esta acción es permanente y no se puede deshacer.</p>
+
+        <div class="panel-divider"></div>
+
+        <!-- Información del registro a eliminar -->
+        <div style="background: var(--danger-bg); border: 1px solid #fecaca; border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.25rem;">
+            <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;">
+                Detalles del sorteo
+            </div>
+            <div style="font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 2px;">
+                Número: {{ registro.numero }}
+            </div>
+            <div style="font-size: 0.9rem; color: var(--text);">
+                Fecha: {{ registro.fecha|date:"d/m/Y" }}
+            </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div style="display: flex; gap: 10px;">
+            <form method="post" action="">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">
+                    Sí, eliminar
+                </button>
+            </form>
+            <a href="{% url 'loteria:listado' %}" class="btn btn-ghost">
+                Cancelar
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
